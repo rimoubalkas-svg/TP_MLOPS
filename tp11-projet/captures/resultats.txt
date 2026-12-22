@@ -1,0 +1,34 @@
+Uvicorn {'fraude': True, 'probabilite': 0.8899, 'version_modele': '1.0.0', 'id_requete': 'c45ceac2'}
+Contrat [{'APIKeyHeader': []}]
+CORS http://localhost:8081 (200, 'http://localhost:8081')
+CORS http://localhost:8082 (200, 'http://localhost:8082')
+CORS http://localhost:9999 (400, None)
+Service Expo 1. dossier Benali   -> fraude=true probabilite=0.8899 version=1.0.0 ref=2d04be9e
+      (123 ms)
+2. montant = -5     -> message affiche : "Donnees saisies invalides."
+      (7 ms)
+3. mauvaise cle     -> message affiche : "Application non autorisee."
+      (6 ms)
+4. API arretee      -> message affiche : "Pas de connexion au service."
+      (5 ms)
+5. API muette (3 s) -> message affiche : "Le service ne repond pas, reessayez."
+      (3050 ms)
+
+Limite API 429
+Django System check identified no issues (0 silenced).
+Docker {'fraude': True, 'probabilite': 0.8899, 'version_modele': '1.0.0', 'id_requete': '9bb01fc7'}
+Django 250 Transaction normale : probabilite 0,0 - modele 1.0.0, reference 335bdd28
+Django 12000 Fraude probable : probabilite 1,0 - modele 1.0.0, reference 55e9fd5b
+Trace 2026-12-02 17:11:50,941 INFO prediction id=b29946b9 version=1.0.0 proba=0.8899 duree_ms=47.3
+2026-12-02 17:12:03,545 INFO prediction id=f97c55c2 version=1.0.0 proba=0.8899 duree_ms=22.8
+Flask v1 -5 Transaction normale : probabilite 0.0011
+Flask v2 -5 Valeur hors bornes : montant
+Console CORS Access to fetch at 'http://localhost:18000/v1/predict' from origin 'http://localhost:8081' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource.
+Docker sans CORS 2026-12-02 17:12:31,408 INFO origines web autorisees (CORS) : AUCUNE
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     172.17.0.1:35404 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.17.0.1:35416 - "OPTIONS /v1/predict HTTP/1.1" 400 Bad Request
+Docker restaure {'statut': 'ok', 'modele_charge': True}

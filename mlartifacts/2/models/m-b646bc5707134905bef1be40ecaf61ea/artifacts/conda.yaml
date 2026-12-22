@@ -1,0 +1,15 @@
+channels:
+- conda-forge
+dependencies:
+- python=3.11.9
+- pip<=24.0
+- pip:
+  - mlflow==3.17.0
+  - h2o==3.46.0.12
+  - matplotlib==3.11.2
+  - numpy==2.4.6
+  - pandas==3.0.6
+  - scipy==1.17.1
+  - wcwidth==0.9.2
+  - zipp==4.1.1
+name: mlflow-env

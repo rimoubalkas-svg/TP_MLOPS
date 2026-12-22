@@ -1,0 +1,31 @@
+artifact_path: file:///C:/Users/RimOu/tp-mlops/mlartifacts/1/models/m-ebc4469e82314d679a81f62b02e120ac/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.11.9
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: cloudpickle
+    sklearn_version: 1.9.1
+    skops_trusted_types: null
+is_signature_from_type_hint: false
+mlflow_version: 3.17.0
+model_id: m-ebc4469e82314d679a81f62b02e120ac
+model_size_bytes: 13978419
+model_uuid: m-ebc4469e82314d679a81f62b02e120ac
+prompts: null
+run_id: aa43fa06aec04ceca55d4bd9fff901aa
+signature:
+  inputs: '[{"type": "double", "name": "montant", "required": true}, {"type": "long",
+    "name": "anciennete", "required": true}, {"type": "long", "name": "freq_24h",
+    "required": true}, {"type": "long", "name": "nuit", "required": true}]'
+  outputs: '[{"type": "tensor", "tensor-spec": {"dtype": "int64", "shape": [-1]}}]'
+  params: null
+type_hint_from_example: false
+utc_time_created: '2026-10-07 11:37:32.798610'
